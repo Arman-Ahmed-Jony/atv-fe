@@ -8,7 +8,19 @@ atv is a ad streaming app
 yarn
 # or
 npm install
+# or
+pnpm install
 ```
+
+## Environment Configuration
+
+Create a `.env` file in the root directory with the following:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000/api
+```
+
+Update the `VITE_API_BASE_URL` to match your backend API URL.
 
 ### Start the app in development mode (hot-code reloading, error reporting, etc.)
 

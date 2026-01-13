@@ -4,7 +4,24 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: () => import('layouts/MainLayout.vue'),
-    children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
+    children: [
+      { path: '', component: () => import('pages/IndexPage.vue') },
+      {
+        path: 'profile',
+        name: 'profile',
+        component: () => import('pages/ProfilePage.vue'),
+        meta: { requiresAuth: true },
+      },
+    ],
+  },
+  {
+    path: '/auth',
+    component: () => import('layouts/DefaultAuthLayout.vue'),
+    meta: { requiresGuest: true },
+    children: [
+      { path: '/login', name: 'auth.login', component: () => import('pages/LoginPage.vue') },
+      { path: '/register', name: 'auth.register', component: () => import('pages/RegisterPage.vue') },
+    ],
   },
 
   // Always leave this as last one,
