@@ -12,6 +12,12 @@ const routes: RouteRecordRaw[] = [
         component: () => import('pages/ProfilePage.vue'),
         meta: { requiresAuth: true },
       },
+      {
+        path: 'videos',
+        name: 'videos',
+        component: () => import('pages/VideosPage.vue'),
+        meta: { requiresAuth: true },
+      },
     ],
   },
   {

@@ -1,8 +1,13 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
+import type { AxiosError } from 'axios';
 import type { User } from '../api/auth';
 import { login as loginApi, register as registerApi, logout as logoutApi, getUser as getUserApi } from '../api/auth';
 import type { LoginCredentials, RegisterData } from '../api/auth';
+
+interface ApiErrorResponse {
+  message?: string;
+}
 
 export const useAuthStore = defineStore(
   'auth',
@@ -25,8 +30,9 @@ export const useAuthStore = defineStore(
         // Store token in localStorage (pinia-plugin-persistedstate will handle this)
         localStorage.setItem('auth_token', response.token);
         return response;
-      } catch (err: any) {
-        error.value = err.response?.data?.message || 'Login failed';
+      } catch (err) {
+        const axiosError = err as AxiosError<ApiErrorResponse>;
+        error.value = axiosError.response?.data?.message || 'Login failed';
         throw err;
       } finally {
         loading.value = false;
@@ -44,8 +50,9 @@ export const useAuthStore = defineStore(
         // Store token in localStorage
         localStorage.setItem('auth_token', response.token);
         return response;
-      } catch (err: any) {
-        error.value = err.response?.data?.message || 'Registration failed';
+      } catch (err) {
+        const axiosError = err as AxiosError<ApiErrorResponse>;
+        error.value = axiosError.response?.data?.message || 'Registration failed';
         throw err;
       } finally {
         loading.value = false;
@@ -61,8 +68,9 @@ export const useAuthStore = defineStore(
         token.value = null;
         user.value = null;
         localStorage.removeItem('auth_token');
-      } catch (err: any) {
-        error.value = err.response?.data?.message || 'Logout failed';
+      } catch (err) {
+        const axiosError = err as AxiosError<ApiErrorResponse>;
+        error.value = axiosError.response?.data?.message || 'Logout failed';
         throw err;
       } finally {
         loading.value = false;
@@ -77,8 +85,9 @@ export const useAuthStore = defineStore(
         const response = await getUserApi();
         user.value = response.user;
         return response;
-      } catch (err: any) {
-        error.value = err.response?.data?.message || 'Failed to fetch user';
+      } catch (err) {
+        const axiosError = err as AxiosError<ApiErrorResponse>;
+        error.value = axiosError.response?.data?.message || 'Failed to fetch user';
         throw err;
       } finally {
         loading.value = false;

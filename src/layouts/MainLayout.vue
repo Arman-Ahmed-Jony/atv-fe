@@ -49,6 +49,20 @@
           v-if="authStore.isAuthenticated"
           clickable
           v-ripple
+          to="/videos"
+        >
+          <q-item-section avatar>
+            <q-icon name="video_library" />
+          </q-item-section>
+          <q-item-section>
+            <q-item-label>Videos</q-item-label>
+          </q-item-section>
+        </q-item>
+
+        <q-item
+          v-if="authStore.isAuthenticated"
+          clickable
+          v-ripple
           to="/profile"
         >
           <q-item-section avatar>
